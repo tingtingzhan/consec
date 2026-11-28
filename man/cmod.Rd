@@ -20,11 +20,14 @@ Consecutive Modulo
 }
 \examples{
 c(NA, 29.3) |>
- cmod(e2 = teaspoon, n = 4L)
+ cmod(e2 = consec:::teaspoon, n = 4L)
  
 (Sys.Date() - as.Date('2020-01-01')) |>
  as.numeric() |>
- cmod(e2 = day, n = 5L)
+ cmod(e2 = consec:::day, n = 5L)
+ 
+82.3753 |>
+ cmod(e2 = consec:::dms, n = 3L)  
 
 }
 \keyword{consecutive}

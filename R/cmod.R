@@ -11,11 +11,14 @@
 #' 
 #' @examples
 #' c(NA, 29.3) |>
-#'  cmod(e2 = teaspoon, n = 4L)
+#'  cmod(e2 = consec:::teaspoon, n = 4L)
 #'  
 #' (Sys.Date() - as.Date('2020-01-01')) |>
 #'  as.numeric() |>
-#'  cmod(e2 = day, n = 5L)
+#'  cmod(e2 = consec:::day, n = 5L)
+#'  
+#' 82.3753 |>
+#'  cmod(e2 = consec:::dms, n = 3L)  
 #' 
 #' @importFrom stats na.omit
 #' @importFrom utils head
@@ -60,7 +63,7 @@ cmod <- \(e1, e2, n, ...) {
       if (!length(i)) return('') # for human reader
       nm <- names(i)
       ifelse(
-        test = grepl(pattern = '^[a-z|A-Z]', x = nm), 
+        test = id,
         yes = paste0(i, nm), 
         no = nm
       ) |>
@@ -75,22 +78,13 @@ cmod <- \(e1, e2, n, ...) {
 
 
 
-#' @title Allow Multiple?
-#' 
-#' @param x \link[base]{numeric} \link[base]{vector}
-#' 
-#' @param tol \link[base]{double} scalar, default value is `.Machine$double.eps`
-#' 
-#' @param ... additional parameters, currently not in use
-#' 
-#' @examples
-#' teaspoon |> allow_multiple()
-#' teaspoon2 |> allow_multiple()
-#' floz |> allow_multiple()
-#' day |> allow_multiple()
-#' minute |> allow_multiple()
-#' @export
+# @title Allow Multiple?
+# @param x \link[base]{numeric} \link[base]{vector}
+# @param tol \link[base]{double} scalar, default value is `.Machine$double.eps`
+# @param ... additional parameters, currently not in use
 allow_multiple <- \(x, tol = .Machine$double.eps, ...) {
+  
+  if (identical(x, dms)) return(rep(TRUE, times = length(dms)))
   
   n <- length(x)
   if (n < 2L) stop()

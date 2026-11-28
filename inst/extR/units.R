@@ -39,8 +39,14 @@ minute = c(
   min = 1, 
   sec = 1/60)
 
-save(list = c(
-  'teaspoon', 'teaspoon2', 'floz', 'day', 'minute'
-), file = './data/units.rda', compress = 'xz')
+
+dms = c(
+  '\u00b0' = 1, # degree
+  '\'' = 1/60, # minute
+  '\"' = 1/(60*60) # second
+)
+
+
+save.image(file = './R/sysdata.rda', compress = 'xz')
 
 rm(list = ls(all.names = TRUE))
