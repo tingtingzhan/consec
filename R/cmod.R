@@ -1,4 +1,5 @@
 
+
 #' @title Consecutive Modulo
 #' 
 #' @param e1 \link[base]{numeric} scalar or \link[base]{vector}
@@ -30,7 +31,7 @@ cmod <- \(e1, e2, n, ...) {
   n2 <- length(e2)
   if (!n1 || !n2) return(character())
   
-  id <- e2 |>
+  id_mult <- e2 |>
     allow_multiple(...)
     
   z <- array(NA_integer_, dim = c(n1, n2), dimnames = list(NULL, names(e2)))
@@ -50,20 +51,20 @@ cmod <- \(e1, e2, n, ...) {
   
   rm(m)
   
-  if (!all(id)) {
-    if (any(z[,!id] %notin% c(0L, 1L, NA_integer_))) stop()
+  if (!all(id_mult)) {
+    if (any(z[,!id_mult] %notin% c(0L, 1L, NA_integer_))) stop()
   }
   
   z[which(z == 0L)] <- NA_character_
   
   z |>
     apply(MARGIN = 1L, FUN = \(i) {
-      i <- i |> 
-        na.omit()
+      id <- !is.na(i)
+      i <- i[id]
       if (!length(i)) return('') # for human reader
       nm <- names(i)
       ifelse(
-        test = id,
+        test = id_mult[id],
         yes = paste0(i, nm), 
         no = nm
       ) |>
