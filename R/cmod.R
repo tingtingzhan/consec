@@ -8,7 +8,7 @@
 #' 
 #' @param n \link[base]{integer} scalar
 #' 
-#' @param ... additional parameters of the function [mod_()]
+#' @param ... additional parameters of the (unexported) function `mod_()`
 #' 
 #' @examples
 #' c(NA, 29.3) |>

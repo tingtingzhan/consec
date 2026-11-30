@@ -13,7 +13,7 @@ cmod(e1, e2, n, ...)
 
 \item{n}{\link[base]{integer} scalar}
 
-\item{...}{additional parameters of the function \code{\link[=mod_]{mod_()}}}
+\item{...}{additional parameters of the (unexported) function \code{mod_()}}
 }
 \description{
 Consecutive Modulo
