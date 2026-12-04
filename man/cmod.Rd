@@ -7,7 +7,7 @@
 cmod(e1, e2, n, ...)
 }
 \arguments{
-\item{e1}{\link[base]{numeric} scalar or \link[base]{vector}}
+\item{e1}{non-negative \link[base]{numeric} scalar or \link[base]{vector}}
 
 \item{e2}{named \link[base]{numeric} \link[base]{vector}}
 
@@ -19,7 +19,7 @@ cmod(e1, e2, n, ...)
 Consecutive Modulo
 }
 \examples{
-c(NA, 29.3) |>
+c(NA, 0, 29.3) |>
  cmod(e2 = consec:::teaspoon, n = 4L)
  
 (Sys.Date() - as.Date('2020-01-01')) |>
