@@ -16,16 +16,16 @@
 #'  
 #' (Sys.Date() - as.Date('2020-01-01')) |>
 #'  as.numeric() |>
-#'  cmod(e2 = consec:::day, n = 5L)
+#'  cmod(e2 = consec:::day)
 #'  
 #' 82.3753 |>
-#'  cmod(e2 = consec:::dms, n = 3L)  
+#'  cmod(e2 = consec:::dms)
 #' 
 #' @importFrom stats na.omit
 #' @importFrom utils head
 #' @keywords consecutive modulo
 #' @export
-cmod <- \(e1, e2, n, ...) {
+cmod <- \(e1, e2, n = length(e2), ...) {
   
   if (any(e1 < 0, na.rm = TRUE)) stop('`e1` must be non-negative!')
   

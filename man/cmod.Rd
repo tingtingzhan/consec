@@ -4,7 +4,7 @@
 \alias{cmod}
 \title{Consecutive Modulo}
 \usage{
-cmod(e1, e2, n, ...)
+cmod(e1, e2, n = length(e2), ...)
 }
 \arguments{
 \item{e1}{non-negative \link[base]{numeric} scalar or \link[base]{vector}}
@@ -24,10 +24,10 @@ c(NA, 0, 29.3) |>
  
 (Sys.Date() - as.Date('2020-01-01')) |>
  as.numeric() |>
- cmod(e2 = consec:::day, n = 5L)
+ cmod(e2 = consec:::day)
  
 82.3753 |>
- cmod(e2 = consec:::dms, n = 3L)  
+ cmod(e2 = consec:::dms)
 
 }
 \keyword{consecutive}
