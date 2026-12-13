@@ -59,23 +59,40 @@ cmod <- \(e1, e2, n = length(e2), ...) {
   
   z[which(z == 0L)] <- NA_character_
   
-  z |>
+  attr(z, which <- 'mult') <- id_mult
+  
+  class(z) <- c('cmod', class(z)) |>
+    unique.default()
+  return(z)
+}
+
+
+#' @export
+format.cmod <- \(x, n = ncol(x), collapse = ' ', ...) {  
+  x |>
     apply(MARGIN = 1L, FUN = \(i) {
       id <- !is.na(i)
       i <- i[id]
       if (!length(i)) return('') # for human reader
       nm <- names(i)
       ifelse(
-        test = id_mult[id],
+        test = attr(x, which = 'mult', exact = TRUE)[id],
         yes = paste0(i, nm), 
         no = nm
       ) |>
         head(n = n) |>
-        paste(collapse = ' ') # !length(i) compatible, actually
+        paste(collapse = collapse) # !length(i) compatible, actually
     }, simplify = TRUE)
   
 }
 
+
+#' @export
+print.cmod <- \(x, ...) {
+  x |>
+    format.cmod(...) |>
+    cat(sep = '\n')
+}
 
 
 
