@@ -6,13 +6,12 @@
 #' 
 #' @param e2 named \link[base]{numeric} \link[base]{vector}
 #' 
-#' @param n \link[base]{integer} scalar
-#' 
 #' @param ... additional parameters of the (unexported) function `mod_()`
 #' 
 #' @examples
 #' c(NA, 0, 29.3) |>
-#'  cmod(e2 = consec:::teaspoon, n = 4L)
+#'  cmod(e2 = consec:::teaspoon) |>
+#'  print(n = 3L)
 #'  
 #' (Sys.Date() - as.Date('2020-01-01')) |>
 #'  as.numeric() |>
@@ -25,7 +24,7 @@
 #' @importFrom utils head
 #' @keywords consecutive modulo
 #' @export
-cmod <- \(e1, e2, n = length(e2), ...) {
+cmod <- \(e1, e2, ...) {
   
   if (any(e1 < 0, na.rm = TRUE)) stop('`e1` must be non-negative!')
   

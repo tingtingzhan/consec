@@ -4,14 +4,12 @@
 \alias{cmod}
 \title{Consecutive Modulo}
 \usage{
-cmod(e1, e2, n = length(e2), ...)
+cmod(e1, e2, ...)
 }
 \arguments{
 \item{e1}{non-negative \link[base]{numeric} scalar or \link[base]{vector}}
 
 \item{e2}{named \link[base]{numeric} \link[base]{vector}}
-
-\item{n}{\link[base]{integer} scalar}
 
 \item{...}{additional parameters of the (unexported) function \code{mod_()}}
 }
@@ -20,7 +18,8 @@ Consecutive Modulo
 }
 \examples{
 c(NA, 0, 29.3) |>
- cmod(e2 = consec:::teaspoon, n = 4L)
+ cmod(e2 = consec:::teaspoon) |>
+ print(n = 3L)
  
 (Sys.Date() - as.Date('2020-01-01')) |>
  as.numeric() |>
