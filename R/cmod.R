@@ -30,7 +30,8 @@ cmod <- \(e1, e2, ...) {
   
   n1 <- length(e1)
   n2 <- length(e2)
-  if (!n1 || !n2) return(character())
+  if (!n2) stop('units (parameter `e2`) must not be NULL')
+  #if (!n1) # allow this!!!
   
   id_mult <- e2 |>
     allow_multiple(...)
@@ -68,6 +69,8 @@ cmod <- \(e1, e2, ...) {
 
 #' @export
 format.cmod <- \(x, n = ncol(x), collapse = ' ', ...) {  
+  if (!length(x)) return(character())
+  
   x |>
     apply(MARGIN = 1L, FUN = \(i) {
       id <- !is.na(i)

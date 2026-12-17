@@ -22,6 +22,8 @@
 # @export
 mod_ <- \(e1, e2, tol = .Machine$double.eps, ...) {
   
+  # !length(e1) compatible!
+  
   z <- e1 %/% e2 # floored integer division
   m <- e1 %% e2 # modulo
   
